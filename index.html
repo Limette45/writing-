@@ -292,8 +292,6 @@ h2 {
     <div class="language-controls">
       <button class="lang-btn active" data-lang="esp">🇪🇸Español</button>
       <button class="lang-btn" data-lang="deu">🇩🇪Deutsch</button>
-      <button class="lang-btn" data-lang="sve">🇸🇪Svenska</button>
-      <button class="lang-btn" data-lang="fra">🇫🇷Français</button>
     </div>
   </div>
 </header>
@@ -338,15 +336,11 @@ h2 {
 This one is the same as this.
 Das hier ist dasselbe wie das hier.
 Esto es lo mismo que esto.
-C'est la même chose que ça.
-Det här är samma sak som det här.
 
 [eng]
-This is the coolest thing I've ever done.
+This is the coolest thing I\'ve ever done.
 Das ist das Coolste, was ich je gemacht habe.
-Esto es lo más genial que he hecho.
-C'est la chose la plus cool que j'aie jamais faite.
-Det här är det coolaste jag någonsin har gjort."></textarea>
+Esto es lo más genial que he hecho."></textarea>
 
     <div class="actions">
       <button id="saveBtn">Load &amp; Save</button>
@@ -375,7 +369,7 @@ Det här är det coolaste jag någonsin har gjort."></textarea>
 "use strict";
 
 const STORAGE_KEY = "sentenceWritingPracticeInventory_v1_7f39c2a8";
-const languages = ["eng", "deu", "esp", "fra", "sve"];
+const languages = ["eng", "deu", "esp"];
 
 let inventory = [];
 let currentLanguage = "esp";
@@ -427,9 +421,7 @@ function loadStorage() {
         ).map(item => ({
           eng: item.eng,
           deu: typeof item.deu === "string" ? item.deu : "",
-          esp: typeof item.esp === "string" ? item.esp : "",
-          fra: typeof item.fra === "string" ? item.fra : "",
-          sve: typeof item.sve === "string" ? item.sve : ""
+          esp: typeof item.esp === "string" ? item.esp : ""
         }))
       : [];
   } catch {
@@ -469,9 +461,7 @@ function parseInput(text) {
       current = {
         eng: "",
         deu: "",
-        esp: "",
-        fra: "",
-        sve: ""
+        esp: ""
       };
       continue;
     }
@@ -551,9 +541,7 @@ function speak(text, lang) {
     const prefixes = {
       eng: ["en-US", "en-GB", "en"],
       deu: ["de-DE", "de"],
-      esp: ["es-MX", "es-419", "es-US"],
-      fra: ["fr-FR", "fr-CA", "fr"],
-      sve: ["sv-SE", "sv"]
+      esp: ["es-MX", "es-419", "es-US"]
     };
 
     const preferred = prefixes[lang] || [];
@@ -603,7 +591,7 @@ function renderInventory() {
     const pre = document.createElement("pre");
     pre.textContent =
       "[eng]\n" + item.eng + "\n" + item.deu + "\n" +
-      item.esp + "\n" + item.fra + "\n" + item.sve;
+      item.esp;
 
     const removeButton = document.createElement("button");
     removeButton.className = "remove-btn";
@@ -640,7 +628,7 @@ function renderInventory() {
 function getAllAsText() {
   return inventory.map(item =>
     "[eng]\n" + item.eng + "\n" + item.deu + "\n" +
-    item.esp + "\n" + item.fra + "\n" + item.sve
+    item.esp
   ).join("\n\n");
 }
 
