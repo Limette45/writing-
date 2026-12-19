@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Writing Practice</title>
 <style>
 * {
@@ -47,7 +47,6 @@ button {
   color: #222;
   font-size: 15px;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 button:hover {
   background: #f0f0f0;
@@ -188,85 +187,32 @@ h2 {
 }
 .quiz-area {
   width: 100%;
-  margin-top: 12px;
+  margin-top: 18px;
 }
 .quiz-answer,
 .quiz-words {
   display: flex;
   justify-content: center;
-  align-content: flex-start;
-  align-items: flex-start;
   flex-wrap: wrap;
   gap: 8px;
-  height: 156px;
+  min-height: 52px;
   padding: 10px;
-  overflow-y: auto;
   border: 1px solid #ddd;
-  border-radius: 10px;
+  border-radius: 8px;
   background: #fff;
 }
 .quiz-answer {
-  margin-bottom: 10px;
-  background: #e8f5e9;
-  border-color: #a5d6a7;
-}
-.quiz-words {
-  background: #e3f2fd;
-  border-color: #90caf9;
+  margin-bottom: 14px;
 }
 .quiz-answer button,
 .quiz-words button {
-  min-height: 48px;
-  height: 48px;
-  min-width: 64px;
-  padding: 8px 14px;
-  font-size: 17px;
-  border-radius: 8px;
-  flex-shrink: 0;
-}
-.quiz-answer button {
-  background: #c8e6c9;
-  border-color: #81c784;
-  color: #1b5e20;
-}
-.quiz-answer button:active {
-  background: #a5d6a7;
-}
-.quiz-words button {
-  background: #fff;
-  border-color: #64b5f6;
-  color: #0d47a1;
-}
-.quiz-words button:active {
-  background: #bbdefb;
+  min-height: 38px;
 }
 .quiz-correct {
-  margin-top: 8px;
-  min-height: 24px;
+  margin-top: 12px;
   text-align: center;
-  color: #2e7d32;
+  color: #16803c;
   font-weight: bold;
-  font-size: 17px;
-}
-.quiz-area .actions {
-  margin-top: 10px;
-  gap: 12px;
-}
-.quiz-area .actions button {
-  min-width: 130px;
-  min-height: 46px;
-  font-size: 16px;
-}
-#quizShowAnswerBtn {
-  background: #fff8e1;
-  border-color: #ffcc80;
-  color: #e65100;
-}
-#quizNextBtn {
-  background: #e3f2fd;
-  border-color: #64b5f6;
-  color: #1565c0;
-  font-weight: 600;
 }
 .typing-area {
   width: 100%;
@@ -306,32 +252,6 @@ h2 {
 .bottom-controls .page-controls button {
   flex: 0 1 140px;
 }
-
-/* ========== Quiz Mode のみコンパクト化 ========== */
-body.quiz-mode .sentence-box {
-  min-height: 0;
-  padding: 14px 12px;
-  gap: 10px;
-}
-body.quiz-mode .english {
-  font-size: 20px;
-  line-height: 1.4;
-}
-body.quiz-mode .answer {
-  font-size: 18px;
-  line-height: 1.4;
-}
-body.quiz-mode .mode-controls {
-  margin-top: 16px;
-}
-body.quiz-mode .bottom-controls {
-  margin-top: 16px;
-  padding-top: 10px;
-}
-body.quiz-mode main {
-  padding: 12px 14px 16px;
-}
-
 @media (max-width: 500px) {
   .language-controls,
   .page-controls {
@@ -392,64 +312,6 @@ body.quiz-mode main {
   .typing-input {
     font-size: 16px;
   }
-
-  /* Quiz Mode スマホ最適化（View Mode には影響しない） */
-  body.quiz-mode main {
-    padding: 8px 10px 12px;
-  }
-  body.quiz-mode .sentence-box {
-    min-height: 0;
-    padding: 12px 10px;
-    gap: 8px;
-  }
-  body.quiz-mode .english {
-    font-size: 18px;
-  }
-  body.quiz-mode .answer {
-    font-size: 17px;
-  }
-  body.quiz-mode .mode-controls {
-    margin-top: 12px;
-  }
-  body.quiz-mode .bottom-controls {
-    margin-top: 12px;
-  }
-
-  .quiz-answer,
-  .quiz-words {
-    height: 128px;
-    padding: 8px;
-    gap: 7px;
-    border-radius: 8px;
-  }
-  .quiz-answer {
-    margin-bottom: 8px;
-  }
-  .quiz-answer button,
-  .quiz-words button {
-    min-height: 44px;
-    height: 44px;
-    min-width: 56px;
-    padding: 6px 12px;
-    font-size: 16px;
-    border-radius: 8px;
-  }
-  .quiz-correct {
-    margin-top: 6px;
-    min-height: 22px;
-    font-size: 16px;
-  }
-  .quiz-area .actions {
-    margin-top: 8px;
-    gap: 10px;
-  }
-  .quiz-area .actions button {
-    min-width: 0;
-    flex: 1 1 0;
-    min-height: 44px;
-    font-size: 15px;
-    padding: 8px 10px;
-  }
 }
 </style>
 </head>
@@ -487,15 +349,15 @@ body.quiz-mode main {
       <div id="quizWords" class="quiz-words"></div>
       <div id="quizCorrect" class="quiz-correct"></div>
       <div class="actions">
-        <button id="quizShowAnswerBtn">Show Answer</button>
         <button id="quizNextBtn">Next</button>
+        <button id="quizAudioToggleBtn" class="audio-toggle">🔊Audio: ON</button>
       </div>
     </div>
 
     <div class="mode-controls">
       <button id="modeViewBtn" class="active">👀View Mode</button>
       <button id="modeTypingBtn">⌨️Typing Mode</button>
-      <button id="modeQuizBtn">❓ Quiz Mode</button>
+      <button id="modeQuizBtn">Quiz Mode</button>
     </div>
 
     <div id="mainStatus" class="status"></div>
@@ -516,7 +378,7 @@ Das hier ist dasselbe wie das hier.
 Esto es lo mismo que esto.
 
 [eng]
-This is the coolest thing I've ever done.
+This is the coolest thing I\'ve ever done.
 Das ist das Coolste, was ich je gemacht habe.
 Esto es lo más genial que he hecho."></textarea>
 
@@ -570,6 +432,7 @@ const answerSentence = document.getElementById("answerSentence");
 
 const showAnswerBtn = document.getElementById("showAnswerBtn");
 const audioToggleBtn = document.getElementById("audioToggleBtn");
+const quizAudioToggleBtn = document.getElementById("quizAudioToggleBtn");
 const inventoryCount = document.getElementById("inventoryCount");
 const inventoryBtn = document.getElementById("inventoryBtn");
 const loadBtn = document.getElementById("loadBtn");
@@ -595,7 +458,6 @@ const quizAnswer = document.getElementById("quizAnswer");
 const quizWords = document.getElementById("quizWords");
 const quizCorrect = document.getElementById("quizCorrect");
 const quizNextBtn = document.getElementById("quizNextBtn");
-const quizShowAnswerBtn = document.getElementById("quizShowAnswerBtn");
 
 function loadStorage() {
   try {
@@ -826,7 +688,6 @@ function getAllAsText() {
 function setMode(typing) {
   isTypingMode = typing;
   isQuizMode = false;
-  document.body.classList.remove("quiz-mode");
 
   modeViewBtn.classList.toggle("active", !typing);
   modeTypingBtn.classList.toggle("active", typing);
@@ -858,7 +719,6 @@ function setMode(typing) {
 function setQuizMode() {
   isTypingMode = false;
   isQuizMode = true;
-  document.body.classList.add("quiz-mode");
 
   modeViewBtn.classList.remove("active");
   modeTypingBtn.classList.remove("active");
@@ -887,7 +747,6 @@ function startQuizQuestion() {
   currentItem = inventory[Math.floor(Math.random() * inventory.length)];
   englishSentence.textContent = currentItem.eng;
   answerSentence.classList.remove("show");
-  quizShowAnswerBtn.textContent = "Show Answer";
   loadQuizTranslation();
 }
 
@@ -942,11 +801,17 @@ function renderQuizWords() {
     quizWords.appendChild(button);
   });
 }
-audioToggleBtn.addEventListener("click", () => {
+function toggleAutoAudio() {
   autoAudioEnabled = !autoAudioEnabled;
-  audioToggleBtn.textContent = autoAudioEnabled ? "🔊Audio: ON" : "🔇Audio: OFF";
+  const audioText = autoAudioEnabled ? "🔊Audio: ON" : "🔇Audio: OFF";
+  audioToggleBtn.textContent = audioText;
+  quizAudioToggleBtn.textContent = audioText;
   audioToggleBtn.classList.toggle("active", !autoAudioEnabled);
-});
+  quizAudioToggleBtn.classList.toggle("active", !autoAudioEnabled);
+}
+
+audioToggleBtn.addEventListener("click", toggleAutoAudio);
+quizAudioToggleBtn.addEventListener("click", toggleAutoAudio);
 
 document.querySelectorAll(".lang-btn").forEach(button => {
   button.addEventListener("click", () => switchLanguage(button.dataset.lang));
@@ -956,12 +821,6 @@ modeViewBtn.addEventListener("click", () => setMode(false));
 modeTypingBtn.addEventListener("click", () => setMode(true));
 modeQuizBtn.addEventListener("click", setQuizMode);
 quizNextBtn.addEventListener("click", startQuizQuestion);
-quizShowAnswerBtn.addEventListener("click", () => {
-  if (!currentItem) return;
-  answerSentence.textContent = currentItem[currentLanguage] || "(No translation)";
-  answerSentence.classList.toggle("show");
-  quizShowAnswerBtn.textContent = answerSentence.classList.contains("show") ? "Hide Answer" : "Show Answer";
-});
 
 showAnswerBtn.addEventListener("click", () => {
   if (!currentItem) return;
