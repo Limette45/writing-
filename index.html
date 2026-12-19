@@ -479,13 +479,6 @@ body.quiz-mode main {
       <button id="audioToggleBtn" class="audio-toggle">🔊Audio: ON</button>
     </div>
 
-    <div id="typingArea" class="typing-area hidden">
-      <textarea id="typingInput" class="typing-input" placeholder="Type the translation here... (Press Enter to go next)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
-      <div class="typing-controls">
-        <button id="toggleTypingAnswerBtn">Hide Answer</button>
-      </div>
-    </div>
-
     <div id="quizArea" class="quiz-area hidden">
       <div id="quizAnswer" class="quiz-answer"></div>
       <div id="quizWords" class="quiz-words"></div>
@@ -497,9 +490,8 @@ body.quiz-mode main {
     </div>
 
     <div class="mode-controls">
-      <button id="modeViewBtn" class="active">👀View</button>
-      <button id="modeTypingBtn">⌨️Typing</button>
-      <button id="modeQuizBtn">❓ Quiz</button>
+      <button id="modeViewBtn" class="active">👀View Mode</button>
+      <button id="modeQuizBtn">❓ Quiz Mode</button>
     </div>
 
     <div id="mainStatus" class="status"></div>
@@ -557,8 +549,6 @@ let inventory = [];
 let currentLanguage = "esp";
 let currentItem = null;
 let answerShown = false;
-let isTypingMode = false;
-let typingHideAnswer = false;
 let autoAudioEnabled = true;
 let isQuizMode = false;
 let quizTargetWords = [];
@@ -588,11 +578,7 @@ const mainStatus = document.getElementById("mainStatus");
 const loadStatus = document.getElementById("loadStatus");
 
 const modeViewBtn = document.getElementById("modeViewBtn");
-const modeTypingBtn = document.getElementById("modeTypingBtn");
 const viewActions = document.getElementById("viewActions");
-const typingArea = document.getElementById("typingArea");
-const typingInput = document.getElementById("typingInput");
-const toggleTypingAnswerBtn = document.getElementById("toggleTypingAnswerBtn");
 const modeQuizBtn = document.getElementById("modeQuizBtn");
 const quizArea = document.getElementById("quizArea");
 const quizAnswer = document.getElementById("quizAnswer");
@@ -672,7 +658,6 @@ function parseInput(text) {
 
 function randomItem() {
   mainStatus.textContent = "";
-  typingInput.value = "";
 
   if (inventory.length === 0) {
     currentItem = null;
@@ -686,20 +671,9 @@ function randomItem() {
   englishSentence.textContent = currentItem.eng;
   answerSentence.textContent = currentItem[currentLanguage] || "(No translation)";
 
-  if (isTypingMode) {
-    if (typingHideAnswer) {
-      answerShown = false;
-      answerSentence.classList.remove("show");
-    } else {
-      answerShown = true;
-      answerSentence.classList.add("show");
-    }
-    typingInput.focus();
-  } else {
-    answerShown = false;
-    answerSentence.classList.remove("show");
-    showAnswerBtn.textContent = "✨Show Answer";
-  }
+  answerShown = false;
+  answerSentence.classList.remove("show");
+  showAnswerBtn.textContent = "✨Show Answer";
 }
 
 function updateLanguageButtons() {
@@ -716,11 +690,6 @@ function switchLanguage(lang) {
 
   if (currentItem) {
     answerSentence.textContent = currentItem[currentLanguage] || "(No translation)";
-  }
-
-  if (isTypingMode) {
-    typingInput.value = "";
-    typingInput.focus();
   }
 
   if (isQuizMode && currentItem) loadQuizTranslation();
@@ -827,48 +796,27 @@ function getAllAsText() {
   ).join("\n\n");
 }
 
-function setMode(typing) {
-  isTypingMode = typing;
+function setViewMode() {
   isQuizMode = false;
   document.body.classList.remove("quiz-mode");
 
-  modeViewBtn.classList.toggle("active", !typing);
-  modeTypingBtn.classList.toggle("active", typing);
+  modeViewBtn.classList.add("active");
   modeQuizBtn.classList.remove("active");
-  viewActions.classList.toggle("hidden", typing);
-  typingArea.classList.toggle("hidden", !typing);
+  viewActions.classList.remove("hidden");
   quizArea.classList.add("hidden");
 
-  if (typing) {
-    if (typingHideAnswer) {
-      answerShown = false;
-      answerSentence.classList.remove("show");
-      toggleTypingAnswerBtn.textContent = "Show Answer";
-    } else {
-      answerShown = true;
-      answerSentence.classList.add("show");
-      toggleTypingAnswerBtn.textContent = "Hide Answer";
-    }
-    typingInput.value = "";
-    typingInput.focus();
-  } else {
-    answerShown = false;
-    answerSentence.classList.remove("show");
-    showAnswerBtn.textContent = "✨Show Answer";
-  }
+  answerShown = false;
+  answerSentence.classList.remove("show");
+  showAnswerBtn.textContent = "✨Show Answer";
 }
 
-
 function setQuizMode() {
-  isTypingMode = false;
   isQuizMode = true;
   document.body.classList.add("quiz-mode");
 
   modeViewBtn.classList.remove("active");
-  modeTypingBtn.classList.remove("active");
   modeQuizBtn.classList.add("active");
   viewActions.classList.add("hidden");
-  typingArea.classList.add("hidden");
   quizArea.classList.remove("hidden");
   startQuizQuestion();
 }
@@ -967,8 +915,7 @@ document.querySelectorAll(".lang-btn").forEach(button => {
   button.addEventListener("click", () => switchLanguage(button.dataset.lang));
 });
 
-modeViewBtn.addEventListener("click", () => setMode(false));
-modeTypingBtn.addEventListener("click", () => setMode(true));
+modeViewBtn.addEventListener("click", setViewMode);
 modeQuizBtn.addEventListener("click", setQuizMode);
 quizNextBtn.addEventListener("click", startQuizQuestion);
 quizShowAnswerBtn.addEventListener("click", () => {
@@ -988,27 +935,6 @@ showAnswerBtn.addEventListener("click", () => {
     showAnswerBtn.textContent = "✨Next";
     if (autoAudioEnabled) speak(currentItem[currentLanguage], currentLanguage);
   } else {
-    randomItem();
-  }
-});
-
-toggleTypingAnswerBtn.addEventListener("click", () => {
-  typingHideAnswer = !typingHideAnswer;
-
-  if (typingHideAnswer) {
-    answerShown = false;
-    answerSentence.classList.remove("show");
-    toggleTypingAnswerBtn.textContent = "Show Answer";
-  } else {
-    answerShown = true;
-    answerSentence.classList.add("show");
-    toggleTypingAnswerBtn.textContent = "Hide Answer";
-  }
-});
-
-typingInput.addEventListener("keydown", e => {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
     randomItem();
   }
 });
