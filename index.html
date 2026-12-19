@@ -240,6 +240,10 @@ h2 {
 .quiz-words button:active {
   background: #bbdefb;
 }
+.quiz-words button.quiz-placeholder {
+  visibility: hidden;
+  pointer-events: none;
+}
 .quiz-correct {
   margin-top: 8px;
   min-height: 24px;
@@ -493,9 +497,9 @@ body.quiz-mode main {
     </div>
 
     <div class="mode-controls">
-      <button id="modeViewBtn" class="active">👀View</button>
-      <button id="modeTypingBtn">⌨️Typing</button>
-      <button id="modeQuizBtn">❓ Quiz<//button>
+      <button id="modeViewBtn" class="active">👀View Mode</button>
+      <button id="modeTypingBtn">⌨️Typing Mode</button>
+      <button id="modeQuizBtn">❓ Quiz Mode</button>
     </div>
 
     <div id="mainStatus" class="status"></div>
@@ -559,7 +563,7 @@ let autoAudioEnabled = true;
 let isQuizMode = false;
 let quizTargetWords = [];
 let quizSelectedWords = [];
-let quizAvailableWords = [];
+let quizSlotWords = []; // 固定順のスロット（選択しても位置を動かさない）
 
 const mainPage = document.getElementById("mainPage");
 const loadPage = document.getElementById("loadPage");
@@ -880,7 +884,7 @@ function startQuizQuestion() {
     currentItem = null;
     englishSentence.textContent = "No sentences loaded.";
     quizTargetWords = [];
-    quizAvailableWords = [];
+    quizSlotWords = [];
     return;
   }
 
@@ -898,11 +902,11 @@ function loadQuizTranslation() {
   answerSentence.textContent = currentItem[currentLanguage] || "(No translation)";
 
   quizTargetWords = (currentItem[currentLanguage] || "").trim().split(/\s+/).filter(Boolean);
-  quizAvailableWords = quizTargetWords.map((word, index) => ({ word, id: index }));
+  quizSlotWords = quizTargetWords.map((word, index) => ({ word, id: index }));
 
-  for (let i = quizAvailableWords.length - 1; i > 0; i--) {
+  for (let i = quizSlotWords.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [quizAvailableWords[i], quizAvailableWords[j]] = [quizAvailableWords[j], quizAvailableWords[i]];
+    [quizSlotWords[i], quizSlotWords[j]] = [quizSlotWords[j], quizSlotWords[i]];
   }
 
   renderQuizWords();
@@ -915,31 +919,42 @@ function renderQuizWords() {
   quizAnswer.replaceChildren();
   quizWords.replaceChildren();
 
+  const selectedIds = new Set(quizSelectedWords.map(t => t.id));
+
+  // 上：選択した順
   quizSelectedWords.forEach((token, index) => {
     const button = document.createElement("button");
     button.textContent = token.word;
     button.addEventListener("click", () => {
       quizSelectedWords.splice(index, 1);
-      quizAvailableWords.push(token);
       quizCorrect.textContent = "";
       renderQuizWords();
     });
     quizAnswer.appendChild(button);
   });
 
-  quizAvailableWords.forEach(token => {
-    const button = document.createElement("button");
-    button.textContent = token.word;
-    button.addEventListener("click", () => {
-      quizAvailableWords = quizAvailableWords.filter(item => item.id !== token.id);
-      quizSelectedWords.push(token);
-      renderQuizWords();
-      if (quizSelectedWords.length === quizTargetWords.length &&
-          quizSelectedWords.every((item, index) => item.word === quizTargetWords[index])) {
-        quizCorrect.textContent = "Correct!";
-      }
-    });
-    quizWords.appendChild(button);
+  // 下：スロット順を固定。選んだものは同じ位置に透明プレースホルダを残す
+  quizSlotWords.forEach(token => {
+    if (selectedIds.has(token.id)) {
+      const placeholder = document.createElement("button");
+      placeholder.textContent = token.word;
+      placeholder.className = "quiz-placeholder";
+      placeholder.disabled = true;
+      placeholder.setAttribute("aria-hidden", "true");
+      quizWords.appendChild(placeholder);
+    } else {
+      const button = document.createElement("button");
+      button.textContent = token.word;
+      button.addEventListener("click", () => {
+        quizSelectedWords.push(token);
+        renderQuizWords();
+        if (quizSelectedWords.length === quizTargetWords.length &&
+            quizSelectedWords.every((item, index) => item.word === quizTargetWords[index])) {
+          quizCorrect.textContent = "Correct!";
+        }
+      });
+      quizWords.appendChild(button);
+    }
   });
 }
 audioToggleBtn.addEventListener("click", () => {
