@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Writing Practice</title>
 <style>
 * {
@@ -47,6 +47,7 @@ button {
   color: #222;
   font-size: 15px;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 button:hover {
   background: #f0f0f0;
@@ -185,6 +186,88 @@ h2 {
 #inventoryList {
   margin-top: 20px;
 }
+.quiz-area {
+  width: 100%;
+  margin-top: 12px;
+}
+.quiz-answer,
+.quiz-words {
+  display: flex;
+  justify-content: center;
+  align-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  height: 140px;
+  padding: 10px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+}
+.quiz-answer {
+  margin-bottom: 10px;
+  background: #e8f5e9;
+  border-color: #a5d6a7;
+}
+.quiz-words {
+  background: #e3f2fd;
+  border-color: #90caf9;
+}
+.quiz-answer button,
+.quiz-words button {
+  min-height: 40px;
+  height: 40px;
+  min-width: 56px;
+  padding: 6px 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.quiz-answer button {
+  background: #c8e6c9;
+  border-color: #81c784;
+  color: #1b5e20;
+}
+.quiz-answer button:active {
+  background: #a5d6a7;
+}
+.quiz-words button {
+  background: #fff;
+  border-color: #64b5f6;
+  color: #0d47a1;
+}
+.quiz-words button:active {
+  background: #bbdefb;
+}
+.quiz-correct {
+  margin-top: 8px;
+  min-height: 24px;
+  text-align: center;
+  color: #2e7d32;
+  font-weight: bold;
+  font-size: 17px;
+}
+.quiz-area .actions {
+  margin-top: 10px;
+  gap: 12px;
+}
+.quiz-area .actions button {
+  min-width: 130px;
+  min-height: 46px;
+  font-size: 16px;
+}
+#quizShowAnswerBtn {
+  background: #fff8e1;
+  border-color: #ffcc80;
+  color: #e65100;
+}
+#quizNextBtn {
+  background: #e3f2fd;
+  border-color: #64b5f6;
+  color: #1565c0;
+  font-weight: 600;
+}
 .typing-area {
   width: 100%;
   margin-top: 18px;
@@ -223,6 +306,32 @@ h2 {
 .bottom-controls .page-controls button {
   flex: 0 1 140px;
 }
+
+/* ========== Quiz Mode のみコンパクト化 ========== */
+body.quiz-mode .sentence-box {
+  min-height: 0;
+  padding: 14px 12px;
+  gap: 10px;
+}
+body.quiz-mode .english {
+  font-size: 20px;
+  line-height: 1.4;
+}
+body.quiz-mode .answer {
+  font-size: 18px;
+  line-height: 1.4;
+}
+body.quiz-mode .mode-controls {
+  margin-top: 16px;
+}
+body.quiz-mode .bottom-controls {
+  margin-top: 16px;
+  padding-top: 10px;
+}
+body.quiz-mode main {
+  padding: 12px 14px 16px;
+}
+
 @media (max-width: 500px) {
   .language-controls,
   .page-controls {
@@ -283,6 +392,64 @@ h2 {
   .typing-input {
     font-size: 16px;
   }
+
+  /* Quiz Mode スマホ最適化（View Mode には影響しない） */
+  body.quiz-mode main {
+    padding: 8px 10px 12px;
+  }
+  body.quiz-mode .sentence-box {
+    min-height: 0;
+    padding: 12px 10px;
+    gap: 8px;
+  }
+  body.quiz-mode .english {
+    font-size: 18px;
+  }
+  body.quiz-mode .answer {
+    font-size: 17px;
+  }
+  body.quiz-mode .mode-controls {
+    margin-top: 12px;
+  }
+  body.quiz-mode .bottom-controls {
+    margin-top: 12px;
+  }
+
+  .quiz-answer,
+  .quiz-words {
+    height: 112px;
+    padding: 8px;
+    gap: 6px;
+    border-radius: 8px;
+  }
+  .quiz-answer {
+    margin-bottom: 8px;
+  }
+  .quiz-answer button,
+  .quiz-words button {
+    min-height: 36px;
+    height: 36px;
+    min-width: 48px;
+    padding: 4px 10px;
+    font-size: 15px;
+    border-radius: 7px;
+  }
+  .quiz-correct {
+    margin-top: 6px;
+    min-height: 22px;
+    font-size: 16px;
+  }
+  .quiz-area .actions {
+    margin-top: 8px;
+    gap: 10px;
+  }
+  .quiz-area .actions button {
+    min-width: 0;
+    flex: 1 1 0;
+    min-height: 44px;
+    font-size: 15px;
+    padding: 8px 10px;
+  }
 }
 </style>
 </head>
@@ -315,9 +482,20 @@ h2 {
       </div>
     </div>
 
+    <div id="quizArea" class="quiz-area hidden">
+      <div id="quizAnswer" class="quiz-answer"></div>
+      <div id="quizWords" class="quiz-words"></div>
+      <div id="quizCorrect" class="quiz-correct"></div>
+      <div class="actions">
+        <button id="quizShowAnswerBtn">Show Answer</button>
+        <button id="quizNextBtn">Next</button>
+      </div>
+    </div>
+
     <div class="mode-controls">
       <button id="modeViewBtn" class="active">👀View Mode</button>
       <button id="modeTypingBtn">⌨️Typing Mode</button>
+      <button id="modeQuizBtn">❓ Quiz Mode</button>
     </div>
 
     <div id="mainStatus" class="status"></div>
@@ -338,7 +516,7 @@ Das hier ist dasselbe wie das hier.
 Esto es lo mismo que esto.
 
 [eng]
-This is the coolest thing I\'ve ever done.
+This is the coolest thing I've ever done.
 Das ist das Coolste, was ich je gemacht habe.
 Esto es lo más genial que he hecho."></textarea>
 
@@ -378,6 +556,10 @@ let answerShown = false;
 let isTypingMode = false;
 let typingHideAnswer = false;
 let autoAudioEnabled = true;
+let isQuizMode = false;
+let quizTargetWords = [];
+let quizSelectedWords = [];
+let quizAvailableWords = [];
 
 const mainPage = document.getElementById("mainPage");
 const loadPage = document.getElementById("loadPage");
@@ -407,6 +589,13 @@ const viewActions = document.getElementById("viewActions");
 const typingArea = document.getElementById("typingArea");
 const typingInput = document.getElementById("typingInput");
 const toggleTypingAnswerBtn = document.getElementById("toggleTypingAnswerBtn");
+const modeQuizBtn = document.getElementById("modeQuizBtn");
+const quizArea = document.getElementById("quizArea");
+const quizAnswer = document.getElementById("quizAnswer");
+const quizWords = document.getElementById("quizWords");
+const quizCorrect = document.getElementById("quizCorrect");
+const quizNextBtn = document.getElementById("quizNextBtn");
+const quizShowAnswerBtn = document.getElementById("quizShowAnswerBtn");
 
 function loadStorage() {
   try {
@@ -529,6 +718,8 @@ function switchLanguage(lang) {
     typingInput.value = "";
     typingInput.focus();
   }
+
+  if (isQuizMode && currentItem) loadQuizTranslation();
 }
 
 function speak(text, lang) {
@@ -634,11 +825,15 @@ function getAllAsText() {
 
 function setMode(typing) {
   isTypingMode = typing;
+  isQuizMode = false;
+  document.body.classList.remove("quiz-mode");
 
   modeViewBtn.classList.toggle("active", !typing);
   modeTypingBtn.classList.toggle("active", typing);
+  modeQuizBtn.classList.remove("active");
   viewActions.classList.toggle("hidden", typing);
   typingArea.classList.toggle("hidden", !typing);
+  quizArea.classList.add("hidden");
 
   if (typing) {
     if (typingHideAnswer) {
@@ -659,6 +854,94 @@ function setMode(typing) {
   }
 }
 
+
+function setQuizMode() {
+  isTypingMode = false;
+  isQuizMode = true;
+  document.body.classList.add("quiz-mode");
+
+  modeViewBtn.classList.remove("active");
+  modeTypingBtn.classList.remove("active");
+  modeQuizBtn.classList.add("active");
+  viewActions.classList.add("hidden");
+  typingArea.classList.add("hidden");
+  quizArea.classList.remove("hidden");
+  startQuizQuestion();
+}
+
+function startQuizQuestion() {
+  mainStatus.textContent = "";
+  quizAnswer.replaceChildren();
+  quizWords.replaceChildren();
+  quizCorrect.textContent = "";
+  quizSelectedWords = [];
+
+  if (inventory.length === 0) {
+    currentItem = null;
+    englishSentence.textContent = "No sentences loaded.";
+    quizTargetWords = [];
+    quizAvailableWords = [];
+    return;
+  }
+
+  currentItem = inventory[Math.floor(Math.random() * inventory.length)];
+  englishSentence.textContent = currentItem.eng;
+  answerSentence.classList.remove("show");
+  quizShowAnswerBtn.textContent = "Show Answer";
+  loadQuizTranslation();
+}
+
+function loadQuizTranslation() {
+  quizAnswer.replaceChildren();
+  quizCorrect.textContent = "";
+  quizSelectedWords = [];
+  answerSentence.textContent = currentItem[currentLanguage] || "(No translation)";
+
+  quizTargetWords = (currentItem[currentLanguage] || "").trim().split(/\s+/).filter(Boolean);
+  quizAvailableWords = quizTargetWords.map((word, index) => ({ word, id: index }));
+
+  for (let i = quizAvailableWords.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [quizAvailableWords[i], quizAvailableWords[j]] = [quizAvailableWords[j], quizAvailableWords[i]];
+  }
+
+  renderQuizWords();
+  if (autoAudioEnabled && currentItem[currentLanguage]) {
+    speak(currentItem[currentLanguage], currentLanguage);
+  }
+}
+
+function renderQuizWords() {
+  quizAnswer.replaceChildren();
+  quizWords.replaceChildren();
+
+  quizSelectedWords.forEach((token, index) => {
+    const button = document.createElement("button");
+    button.textContent = token.word;
+    button.addEventListener("click", () => {
+      quizSelectedWords.splice(index, 1);
+      quizAvailableWords.push(token);
+      quizCorrect.textContent = "";
+      renderQuizWords();
+    });
+    quizAnswer.appendChild(button);
+  });
+
+  quizAvailableWords.forEach(token => {
+    const button = document.createElement("button");
+    button.textContent = token.word;
+    button.addEventListener("click", () => {
+      quizAvailableWords = quizAvailableWords.filter(item => item.id !== token.id);
+      quizSelectedWords.push(token);
+      renderQuizWords();
+      if (quizSelectedWords.length === quizTargetWords.length &&
+          quizSelectedWords.every((item, index) => item.word === quizTargetWords[index])) {
+        quizCorrect.textContent = "Correct!";
+      }
+    });
+    quizWords.appendChild(button);
+  });
+}
 audioToggleBtn.addEventListener("click", () => {
   autoAudioEnabled = !autoAudioEnabled;
   audioToggleBtn.textContent = autoAudioEnabled ? "🔊Audio: ON" : "🔇Audio: OFF";
@@ -671,6 +954,14 @@ document.querySelectorAll(".lang-btn").forEach(button => {
 
 modeViewBtn.addEventListener("click", () => setMode(false));
 modeTypingBtn.addEventListener("click", () => setMode(true));
+modeQuizBtn.addEventListener("click", setQuizMode);
+quizNextBtn.addEventListener("click", startQuizQuestion);
+quizShowAnswerBtn.addEventListener("click", () => {
+  if (!currentItem) return;
+  answerSentence.textContent = currentItem[currentLanguage] || "(No translation)";
+  answerSentence.classList.toggle("show");
+  quizShowAnswerBtn.textContent = answerSentence.classList.contains("show") ? "Hide Answer" : "Show Answer";
+});
 
 showAnswerBtn.addEventListener("click", () => {
   if (!currentItem) return;
