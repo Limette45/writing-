@@ -489,14 +489,13 @@ body.quiz-mode main {
       <div class="actions">
         <button id="quizShowAnswerBtn">Show Answer</button>
         <button id="quizNextBtn">Next</button>
-        <button id="quizAudioToggleBtn">🔊Audio: ON</button>
       </div>
     </div>
 
     <div class="mode-controls">
-      <button id="modeViewBtn" class="active">👀View</button>
-      <button id="modeTypingBtn">⌨️Typing</button>
-      <button id="modeQuizBtn">❓ Quiz</button>
+      <button id="modeViewBtn" class="active">👀View Mode</button>
+      <button id="modeTypingBtn">⌨️Typing Mode</button>
+      <button id="modeQuizBtn">❓ Quiz Mode</button>
     </div>
 
     <div id="mainStatus" class="status"></div>
@@ -571,7 +570,6 @@ const answerSentence = document.getElementById("answerSentence");
 
 const showAnswerBtn = document.getElementById("showAnswerBtn");
 const audioToggleBtn = document.getElementById("audioToggleBtn");
-const quizAudioToggleBtn = document.getElementById("quizAudioToggleBtn");
 const inventoryCount = document.getElementById("inventoryCount");
 const inventoryBtn = document.getElementById("inventoryBtn");
 const loadBtn = document.getElementById("loadBtn");
@@ -944,17 +942,11 @@ function renderQuizWords() {
     quizWords.appendChild(button);
   });
 }
-function toggleAudio() {
+audioToggleBtn.addEventListener("click", () => {
   autoAudioEnabled = !autoAudioEnabled;
-  const audioLabel = autoAudioEnabled ? "🔊Audio: ON" : "🔇Audio: OFF";
-  audioToggleBtn.textContent = audioLabel;
-  quizAudioToggleBtn.textContent = audioLabel;
+  audioToggleBtn.textContent = autoAudioEnabled ? "🔊Audio: ON" : "🔇Audio: OFF";
   audioToggleBtn.classList.toggle("active", !autoAudioEnabled);
-  quizAudioToggleBtn.classList.toggle("active", !autoAudioEnabled);
-}
-
-audioToggleBtn.addEventListener("click", toggleAudio);
-quizAudioToggleBtn.addEventListener("click", toggleAudio);
+});
 
 document.querySelectorAll(".lang-btn").forEach(button => {
   button.addEventListener("click", () => switchLanguage(button.dataset.lang));
